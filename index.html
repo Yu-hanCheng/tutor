@@ -1,975 +1,710 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" class="scroll-smooth">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StorySprout 繪本英語家教 | 沉浸式兒童英語繪本學習</title>
-  <!-- Tailwind CSS -->
+  <title>StorySprout 繪本英語家教｜沉浸式兒童英語繪本學習</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Zen Maru Gothic / Noto Sans TC / Nunito -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
             cream: '#FFFBF2',
-            'cream-dark': '#F7EFE0',
-            sage: '#6E9B84',
-            'sage-light': '#E6F0EA',
-            'sage-dark': '#4E7762',
-            apricot: '#F49D52',
-            'apricot-light': '#FFF0E0',
-            'apricot-dark': '#D97E32',
-            skysoft: '#7BB3D4',
-            'skysoft-light': '#E8F3FA',
-            ink: '#3A3532',
-            'ink-soft': '#6D655E',
+            sage: '#86A789',
+            'sage-dark': '#5F7E62',
+            'sage-light': '#EDF3EE',
+            sun: '#F4A261',
+            'sun-light': '#FEF3E7',
+            sky: '#8ECAE6',
+            'sky-light': '#EDF7FC',
+            ink: '#3D3B38'
           },
           fontFamily: {
-            sans: ['"Noto Sans TC"', '"Nunito"', 'sans-serif'],
-            display: ['"Nunito"', '"Noto Sans TC"', 'sans-serif'],
-          },
-          boxShadow: {
-            soft: '0 10px 30px -10px rgba(110, 155, 132, 0.18)',
-            card: '0 8px 24px -8px rgba(58, 53, 50, 0.08)',
+            sans: ['"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif']
           }
         }
       }
     }
   </script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
-    body {
-      background-color: #FFFBF2;
-      color: #3A3532;
-      overflow-x: hidden;
+    html { scroll-behavior: smooth; }
+    .soft-card {
+      box-shadow: 0 10px 25px -5px rgba(61, 59, 56, 0.06), 0 8px 10px -6px rgba(61, 59, 56, 0.04);
     }
-    /* Subtle paper-like dot pattern for storybook warmth */
-    .bg-storybook-dots {
-      background-image: radial-gradient(#E5D8C1 1.2px, transparent 1.2px);
-      background-size: 24px 24px;
+    .slot-btn.active {
+      background-color: #5F7E62;
+      color: #ffffff;
+      border-color: #5F7E62;
     }
-    /* Soft FAQ accordion transition */
     .faq-content {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.3s ease, opacity 0.3s ease;
-      opacity: 0;
+      transition: max-height 0.28s ease;
     }
-    .faq-item.active .faq-content {
+    .faq-item.open .faq-content {
       max-height: 300px;
-      opacity: 1;
     }
-    .faq-item.active .faq-icon {
-      transform: rotate(180deg);
-    }
-    /* Active slot pulse/border */
-    .slot-btn.selected {
-      background-color: #6E9B84;
-      color: #ffffff;
-      border-color: #4E7762;
-      box-shadow: 0 4px 12px rgba(110, 155, 132, 0.35);
-      transform: translateY(-1px);
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-apricot-light selection:text-ink">
+<body class="bg-cream text-ink font-sans antialiased">
 
-  <!-- ================= Navbar ================= -->
-  <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-cream-dark">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20">
-        <!-- Brand Logo -->
-        <a href="#top" class="flex items-center gap-2.5 group">
-          <div class="w-10 h-10 rounded-2xl bg-sage-light border border-sage/20 flex items-center justify-center shadow-sm group-hover:scale-105 transition">
-            <!-- Inline SVG Storybook Sprout Logo -->
-            <svg class="w-6 h-6 text-sage-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-              <path d="M12 13V8"></path>
-              <path d="M12 10c-2 0-3-1.5-3-3 1.5 0 3 1 3 3z" fill="#6E9B84" fill-opacity="0.3"></path>
-              <path d="M12 9c2 0 3-1.5 3-3-1.5 0-3 1-3 3z" fill="#F49D52" fill-opacity="0.4"></path>
-            </svg>
-          </div>
-          <div>
-            <span class="font-display font-extrabold text-lg sm:text-xl text-ink tracking-tight block leading-none">StorySprout</span>
-            <span class="text-[11px] sm:text-xs font-medium text-sage-dark tracking-wider">繪本英語家教</span>
-          </div>
+  <!-- 導覽列 -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur border-b border-sage/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2 font-black text-xl text-sage-dark tracking-tight">
+        <span class="w-9 h-9 rounded-2xl bg-sage-light flex items-center justify-center text-xl">🌱</span>
+        <span>StorySprout</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-ink/80">
+        <a href="#features" class="hover:text-sage-dark transition">教學特色</a>
+        <a href="#courses" class="hover:text-sage-dark transition">課程方案</a>
+        <a href="#teacher" class="hover:text-sage-dark transition">關於老師</a>
+        <a href="#booking" class="hover:text-sage-dark transition">立即預約</a>
+        <a href="#my-bookings" class="hover:text-sage-dark transition">查詢預約</a>
+        <a href="#faq" class="hover:text-sage-dark transition">常見問題</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#booking" class="hidden sm:inline-flex px-4 py-2 rounded-full bg-sun text-white font-bold text-sm hover:opacity-90 transition shadow-sm">
+          預約體驗課
         </a>
-
-        <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-ink-soft">
-          <a href="#features" class="hover:text-sage-dark transition">教學特色</a>
-          <a href="#curriculum" class="hover:text-sage-dark transition">課程方案</a>
-          <a href="#tutor" class="hover:text-sage-dark transition">認識老師</a>
-          <a href="#booking" class="hover:text-sage-dark transition">每週可預約時段</a>
-          <a href="#testimonials" class="hover:text-sage-dark transition">家長好評</a>
-          <a href="#faq" class="hover:text-sage-dark transition">常見問題</a>
-        </nav>
-
-        <!-- Desktop CTA + Mobile Hamburger -->
-        <div class="flex items-center gap-3">
-          <a href="#booking" class="hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-apricot hover:bg-apricot-dark text-white text-sm font-bold shadow-md hover:shadow-lg transition active:scale-95">
-            <span>免費試聽預約</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-          </a>
-          <button id="mobile-menu-btn" type="button" aria-label="開啟選單" class="md:hidden p-2.5 rounded-xl bg-cream-dark text-ink hover:bg-sage-light transition">
-            <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-          </button>
-        </div>
+        <button id="menu-toggle" class="md:hidden p-2 rounded-xl bg-white border border-sage/30 text-ink" aria-label="開啟選單">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
       </div>
     </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-cream border-t border-cream-dark px-4 pt-3 pb-5 space-y-2 shadow-lg">
-      <a href="#features" class="mobile-link block px-4 py-2.5 rounded-xl text-ink font-medium hover:bg-sage-light">教學特色</a>
-      <a href="#curriculum" class="mobile-link block px-4 py-2.5 rounded-xl text-ink font-medium hover:bg-sage-light">課程方案</a>
-      <a href="#tutor" class="mobile-link block px-4 py-2.5 rounded-xl text-ink font-medium hover:bg-sage-light">認識老師</a>
-      <a href="#booking" class="mobile-link block px-4 py-2.5 rounded-xl text-ink font-medium hover:bg-sage-light">每週可預約時段</a>
-      <a href="#testimonials" class="mobile-link block px-4 py-2.5 rounded-xl text-ink font-medium hover:bg-sage-light">家長好評</a>
-      <a href="#faq" class="mobile-link block px-4 py-2.5 rounded-xl text-ink font-medium hover:bg-sage-light">常見問題</a>
-      <a href="#booking" class="mobile-link mt-2 block text-center px-5 py-3 rounded-full bg-apricot text-white font-bold shadow">免費試聽預約</a>
+    <!-- 手機選單 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-sage/20 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#features" class="block py-1.5 hover:text-sage-dark">教學特色</a>
+      <a href="#courses" class="block py-1.5 hover:text-sage-dark">課程方案</a>
+      <a href="#teacher" class="block py-1.5 hover:text-sage-dark">關於老師</a>
+      <a href="#booking" class="block py-1.5 hover:text-sage-dark">立即預約</a>
+      <a href="#my-bookings" class="block py-1.5 hover:text-sage-dark">查詢預約</a>
+      <a href="#faq" class="block py-1.5 hover:text-sage-dark">常見問題</a>
     </div>
   </header>
 
-  <main id="top">
-    <!-- ================= Hero Section ================= -->
-    <section class="relative overflow-hidden bg-storybook-dots pt-10 pb-16 sm:pt-16 sm:pb-24">
-      <!-- Decorative floating blobs -->
-      <div class="absolute -top-24 -right-20 w-72 h-72 bg-apricot-light rounded-full blur-3xl opacity-70 pointer-events-none"></div>
-      <div class="absolute -bottom-24 -left-20 w-80 h-80 bg-sage-light rounded-full blur-3xl opacity-80 pointer-events-none"></div>
-
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <!-- Left Text -->
-          <div class="lg:col-span-7 text-center lg:text-left">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-sage/20 shadow-sm text-xs sm:text-sm font-bold text-sage-dark mb-5">
-              <span class="w-2 h-2 rounded-full bg-apricot animate-pulse"></span>
-              台南到府面對面 ‧ 線上視訊 ‧ 3–12 歲適齡引導
-            </div>
-
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-ink leading-tight tracking-tight mb-5">
-              沉浸式兒童英語繪本學習，<br class="hidden sm:block" />
-              <span class="text-sage-dark relative inline-block">
-                讓孩子愛上開口說英文
-                <svg class="absolute -bottom-1.5 left-0 w-full h-3 text-apricot/60" viewBox="0 0 200 12" fill="none"><path d="M2 9C50 2 150 2 198 9" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
-              </span>
-            </h1>
-
-            <p class="text-base sm:text-lg text-ink-soft leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
-              透過經典原版繪本、角色扮演、肢體互動與生活情境對話，我們不背死板單字，陪伴 3–12 歲孩子在歡笑與故事裡，自然習得道地英語語感與表達自信。
-            </p>
-
-            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
-              <a href="#booking" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-apricot hover:bg-apricot-dark text-white font-bold text-base shadow-lg hover:shadow-xl transition active:scale-95">
-                <span>預約體驗課</span>
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-              </a>
-              <a href="#curriculum" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-sage-light text-sage-dark border-2 border-sage/30 font-bold text-base shadow-sm transition active:scale-95">
-                <span>了解課程方案</span>
-              </a>
-            </div>
-
-            <!-- Trust Badges -->
-            <div class="mt-8 pt-6 border-t border-cream-dark flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-xs sm:text-sm font-medium text-ink-soft">
-              <span class="flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-sage" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                100% 依孩子步調客製
-              </span>
-              <span class="flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-sage" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                課後附學習亮點回饋
-              </span>
-              <span class="flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-sage" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                不需額外購買繪本教材
-              </span>
-            </div>
-          </div>
-
-          <!-- Right Storybook Illustration Card -->
-          <div class="lg:col-span-5">
-            <div class="relative mx-auto max-w-md bg-white rounded-[2rem] p-6 sm:p-8 shadow-soft border-4 border-cream-dark">
-              <!-- Floating Badge -->
-              <div class="absolute -top-4 -right-3 bg-skysoft text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-md rotate-3">
-                ✨ 每週精選原版繪本
-              </div>
-
-              <!-- Custom Warm SVG Illustration of an Open Picture Book World -->
-              <div class="rounded-2xl bg-gradient-to-br from-skysoft-light via-cream to-apricot-light p-6 flex flex-col items-center justify-center mb-5 border border-cream-dark">
-                <svg class="w-48 h-40 sm:w-56 sm:h-44" viewBox="0 0 260 190" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <!-- Warm Sun -->
-                  <circle cx="195" cy="42" r="24" fill="#F49D52" fill-opacity="0.25"/>
-                  <circle cx="195" cy="42" r="15" fill="#F49D52"/>
-                  <!-- Soft Clouds -->
-                  <path d="M52 55C52 46 59 39 68 39C70 30 78 24 88 24C99 24 108 33 108 44C115 44 120 49 120 56C120 62 115 67 109 67H60C55.5 67 52 61.5 52 55Z" fill="#FFFFFF" stroke="#7BB3D4" stroke-width="2" stroke-opacity="0.4"/>
-                  <!-- Speech Bubble -->
-                  <rect x="130" y="64" width="84" height="32" rx="16" fill="#FFFFFF" stroke="#6E9B84" stroke-width="2.5"/>
-                  <path d="M148 96L142 106L156 96" fill="#FFFFFF" stroke="#6E9B84" stroke-width="2.5" stroke-linejoin="round"/>
-                  <text x="172" y="85" text-anchor="middle" fill="#4E7762" font-family="Nunito, sans-serif" font-weight="800" font-size="13">Let's read!</text>
-                  <!-- Open Book Base -->
-                  <path d="M30 142C58 130 98 130 130 146C162 130 202 130 230 142V165C202 153 162 153 130 169C98 153 58 153 30 165V142Z" fill="#6E9B84"/>
-                  <path d="M36 135C62 123 100 123 130 139C160 123 198 123 224 135V155C198 143 160 143 130 159C100 143 62 143 36 155V135Z" fill="#FFFBF2" stroke="#4E7762" stroke-width="2.5" stroke-linejoin="round"/>
-                  <line x1="130" y1="139" x2="130" y2="159" stroke="#4E7762" stroke-width="2"/>
-                  <!-- Little Tree & Sprout popping out of the book -->
-                  <path d="M84 128V88" stroke="#6E9B84" stroke-width="5" stroke-linecap="round"/>
-                  <circle cx="84" cy="76" r="22" fill="#6E9B84"/>
-                  <circle cx="70" cy="82" r="14" fill="#82B098"/>
-                  <circle cx="96" cy="84" r="13" fill="#82B098"/>
-                  <!-- Cute Apples/Stars on tree -->
-                  <circle cx="78" cy="70" r="3.5" fill="#F49D52"/>
-                  <circle cx="94" cy="76" r="3" fill="#FFF0E0"/>
-                  <!-- Little Reading Bird -->
-                  <circle cx="176" cy="118" r="11" fill="#7BB3D4"/>
-                  <circle cx="180" cy="115" r="2" fill="#3A3532"/>
-                  <path d="M187 118L194 120L187 123V118Z" fill="#F49D52"/>
-                </svg>
-              </div>
-
-              <div class="space-y-2.5 text-center">
-                <p class="font-bold text-ink text-lg">「原本不敢開口的小寶，現在回家會自己用英文講故事！」</p>
-                <p class="text-xs sm:text-sm text-ink-soft">一對一溫柔陪伴 · 建立孩子對英語的親近感與自信</p>
-              </div>
-            </div>
-          </div>
-        </div>
+  <!-- Hero 主視覺 -->
+  <section id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-14 md:py-20 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+    <div class="space-y-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-light text-sage-dark text-xs sm:text-sm font-bold">
+        <span>📚</span>
+        <span>3–10 歲專屬・一對一沉浸式英語繪本課</span>
       </div>
-    </section>
-
-    <!-- ================= Features Section ================= -->
-    <section id="features" class="py-16 sm:py-24 bg-white">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <span class="inline-block px-3.5 py-1 rounded-full bg-sage-light text-sage-dark text-xs font-bold tracking-wider mb-3">OUR FEATURES</span>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-ink mb-4">為什麼孩子都期待每週的繪本課？</h2>
-          <p class="text-ink-soft text-sm sm:text-base">用孩子最喜歡的「聽故事、玩遊戲」當作起點，把英語變成好玩的生活日常。</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <!-- Feature 1 -->
-          <div class="bg-cream rounded-3xl p-6 border border-cream-dark shadow-card hover:-translate-y-1 transition duration-300">
-            <div class="w-14 h-14 rounded-2xl bg-sage-light text-sage-dark flex items-center justify-center mb-5 text-2xl">
-              📚
-            </div>
-            <h3 class="font-bold text-lg text-ink mb-2.5">原版分級繪本共讀</h3>
-            <p class="text-sm text-ink-soft leading-relaxed">
-              精選歐美經典與得獎繪本，依孩子的年齡、興趣與英語程度分級挑選，從圖畫中自然理解語意。
-            </p>
-          </div>
-
-          <!-- Feature 2 -->
-          <div class="bg-cream rounded-3xl p-6 border border-cream-dark shadow-card hover:-translate-y-1 transition duration-300">
-            <div class="w-14 h-14 rounded-2xl bg-apricot-light text-apricot-dark flex items-center justify-center mb-5 text-2xl">
-              🎭
-            </div>
-            <h3 class="font-bold text-lg text-ink mb-2.5">全英語情境沉浸互動</h3>
-            <p class="text-sm text-ink-soft leading-relaxed">
-              透過誇張的表情、肢體語言與角色扮演，創造安心的全英語環境，不強迫翻譯也能輕鬆聽懂。
-            </p>
-          </div>
-
-          <!-- Feature 3 -->
-          <div class="bg-cream rounded-3xl p-6 border border-cream-dark shadow-card hover:-translate-y-1 transition duration-300">
-            <div class="w-14 h-14 rounded-2xl bg-skysoft-light text-skysoft flex items-center justify-center mb-5 text-2xl">
-              🎨
-            </div>
-            <h3 class="font-bold text-lg text-ink mb-2.5">遊戲與手作延伸活動</h3>
-            <p class="text-sm text-ink-soft leading-relaxed">
-              每本繪本後搭配小遊戲、畫畫或生活小手作，讓孩子動手又動口，把剛剛學到的句型真正用出來。
-            </p>
-          </div>
-
-          <!-- Feature 4 -->
-          <div class="bg-cream rounded-3xl p-6 border border-cream-dark shadow-card hover:-translate-y-1 transition duration-300">
-            <div class="w-14 h-14 rounded-2xl bg-sage-light text-sage-dark flex items-center justify-center mb-5 text-2xl">
-              💌
-            </div>
-            <h3 class="font-bold text-lg text-ink mb-2.5">課後家長學習回饋</h3>
-            <p class="text-sm text-ink-soft leading-relaxed">
-              每次課後提供簡明回饋單，記錄今日繪本、孩子開口說的亮點句型，以及在家能一起玩的延伸小任務。
-            </p>
-          </div>
-        </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight text-ink">
+        用一本好繪本，<br/>
+        讓孩子<span class="text-sage-dark">自然愛上開口說英語</span>
+      </h1>
+      <p class="text-ink/75 text-base sm:text-lg leading-relaxed">
+        不死背單字、不填鴨文法。透過生動的角色扮演、聲音表情與互動提問，陪孩子在故事世界裡建立真正的英語語感與自信。
+      </p>
+      <div class="flex flex-wrap gap-3 pt-1">
+        <a href="#booking" class="px-6 py-3.5 rounded-full bg-sage-dark text-white font-bold text-base hover:bg-sage transition shadow-md">
+          立即預約 30 分鐘體驗課
+        </a>
+        <a href="#courses" class="px-6 py-3.5 rounded-full bg-white text-ink font-bold text-base border border-sage/30 hover:bg-sage-light transition">
+          瀏覽課程方案
+        </a>
       </div>
-    </section>
-
-    <!-- ================= Curriculum & Plans ================= -->
-    <section id="curriculum" class="py-16 sm:py-24 bg-cream-dark/50">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <span class="inline-block px-3.5 py-1 rounded-full bg-apricot-light text-apricot-dark text-xs font-bold tracking-wider mb-3">CURRICULUM & PLANS</span>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-ink mb-4">為不同成長階段設計的繪本方案</h2>
-          <p class="text-ink-soft text-sm sm:text-base">點選下方「選擇此方案預約」，系統將自動為您帶入預約表單。</p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
-          <!-- Plan 1 -->
-          <div class="bg-white rounded-3xl p-7 border-2 border-cream-dark shadow-card flex flex-col hover:border-sage/50 transition">
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full bg-sage-light text-sage-dark text-xs font-bold">3–5 歲適齡</span>
-              <span class="text-xs font-bold text-ink-soft">單堂 45 分鐘</span>
-            </div>
-            <h3 class="text-xl font-black text-ink mb-2">幼兒啟蒙繪本班</h3>
-            <p class="text-sm text-ink-soft mb-5">建立對英語聲音的熟悉度，在韻文、唱跳與翻翻書中培養學習興趣。</p>
-            <div class="mb-6 pb-6 border-b border-cream-dark">
-              <span class="text-3xl font-display font-extrabold text-sage-dark">NT$ 750</span>
-              <span class="text-sm text-ink-soft"> / 堂（體驗價 NT$ 500）</span>
-            </div>
-            <ul class="space-y-3 text-sm text-ink-soft mb-8 flex-1">
-              <li class="flex items-start gap-2.5"><span class="text-sage font-bold">✓</span> 韻文繪本、動物與色彩主題共讀</li>
-              <li class="flex items-start gap-2.5"><span class="text-sage font-bold">✓</span> 搭配手偶、動作歌謠與尋寶遊戲</li>
-              <li class="flex items-start gap-2.5"><span class="text-sage font-bold">✓</span> 鼓勵孩子跟著唸出短詞與生活招呼語</li>
-              <li class="flex items-start gap-2.5"><span class="text-sage font-bold">✓</span> 可選擇家長在旁陪伴共學</li>
-            </ul>
-            <button type="button" data-plan="幼兒啟蒙繪本班（3–5 歲，45 分鐘）" class="select-plan-btn w-full py-3.5 rounded-2xl bg-sage-light hover:bg-sage text-sage-dark hover:text-white font-bold transition active:scale-95">
-              選擇此方案預約
-            </button>
-          </div>
-
-          <!-- Plan 2 (Popular) -->
-          <div class="relative bg-white rounded-3xl p-7 border-2 border-apricot shadow-soft flex flex-col lg:-translate-y-2">
-            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-apricot text-white text-xs font-bold px-4 py-1 rounded-full shadow">
-              ⭐ 最受歡迎推薦
-            </div>
-            <div class="flex items-center justify-between mb-4 mt-1">
-              <span class="px-3 py-1 rounded-full bg-apricot-light text-apricot-dark text-xs font-bold">6–8 歲適齡</span>
-              <span class="text-xs font-bold text-ink-soft">單堂 60 分鐘</span>
-            </div>
-            <h3 class="text-xl font-black text-ink mb-2">兒童故事探索班</h3>
-            <p class="text-sm text-ink-soft mb-5">從聽懂故事進展到「用完整句子表達想法」，並融入自然發音覺察。</p>
-            <div class="mb-6 pb-6 border-b border-cream-dark">
-              <span class="text-3xl font-display font-extrabold text-apricot-dark">NT$ 950</span>
-              <span class="text-sm text-ink-soft"> / 堂（體驗價 NT$ 600）</span>
-            </div>
-            <ul class="space-y-3 text-sm text-ink-soft mb-8 flex-1">
-              <li class="flex items-start gap-2.5"><span class="text-apricot font-bold">✓</span> 情節豐富的經典故事與幽默繪本</li>
-              <li class="flex items-start gap-2.5"><span class="text-apricot font-bold">✓</span> 角色扮演對話、看圖預測故事發展</li>
-              <li class="flex items-start gap-2.5"><span class="text-apricot font-bold">✓</span> 自然發音 (Phonics) 拼讀小遊戲</li>
-              <li class="flex items-start gap-2.5"><span class="text-apricot font-bold">✓</span> 繪本延伸迷你手作與口說分享</li>
-            </ul>
-            <button type="button" data-plan="兒童故事探索班（6–8 歲，60 分鐘）" class="select-plan-btn w-full py-3.5 rounded-2xl bg-apricot hover:bg-apricot-dark text-white font-bold shadow-md transition active:scale-95">
-              選擇此方案預約
-            </button>
-          </div>
-
-          <!-- Plan 3 -->
-          <div class="bg-white rounded-3xl p-7 border-2 border-cream-dark shadow-card flex flex-col hover:border-skysoft/60 transition">
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full bg-skysoft-light text-skysoft font-bold text-xs">9–12 歲適齡</span>
-              <span class="text-xs font-bold text-ink-soft">單堂 60 分鐘</span>
-            </div>
-            <h3 class="text-xl font-black text-ink mb-2">閱讀表達進階班</h3>
-            <p class="text-sm text-ink-soft mb-5">透過深度繪本與橋樑書，訓練英語思辨、故事摘要與自信發表能力。</p>
-            <div class="mb-6 pb-6 border-b border-cream-dark">
-              <span class="text-3xl font-display font-extrabold text-skysoft">NT$ 1,100</span>
-              <span class="text-sm text-ink-soft"> / 堂（體驗價 NT$ 700）</span>
-            </div>
-            <ul class="space-y-3 text-sm text-ink-soft mb-8 flex-1">
-              <li class="flex items-start gap-2.5"><span class="text-skysoft font-bold">✓</span> 人文科普繪本與分級橋樑書導讀</li>
-              <li class="flex items-start gap-2.5"><span class="text-skysoft font-bold">✓</span> 心智圖梳理故事結構與觀點討論</li>
-              <li class="flex items-start gap-2.5"><span class="text-skysoft font-bold">✓</span> 練習用英文表達喜歡原因與改編結局</li>
-              <li class="flex items-start gap-2.5"><span class="text-skysoft font-bold">✓</span> 累積實用的閱讀策略與口說流暢度</li>
-            </ul>
-            <button type="button" data-plan="閱讀表達進階班（9–12 歲，60 分鐘）" class="select-plan-btn w-full py-3.5 rounded-2xl bg-skysoft-light hover:bg-skysoft text-skysoft hover:text-white font-bold transition active:scale-95">
-              選擇此方案預約
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= About Tutor ================= -->
-    <section id="tutor" class="py-16 sm:py-24 bg-white">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-cream rounded-[2.5rem] p-7 sm:p-12 border border-cream-dark shadow-card grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          <!-- Avatar / Illustration -->
-          <div class="md:col-span-5 flex flex-col items-center">
-            <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-gradient-to-br from-sage-light to-apricot-light border-4 border-white shadow-soft overflow-hidden flex items-center justify-center relative">
-              <img src="https://placehold.co/400x400/E6F0EA/4E7762?text=Teacher+Mia" onerror="this.style.display='none'" alt="Mia 老師" class="w-full h-full object-cover" />
-            </div>
-            <div class="mt-4 text-center">
-              <h3 class="text-xl font-black text-ink">Mia 老師</h3>
-              <p class="text-sm text-sage-dark font-bold">兒童繪本英語引導師 · 台南 / 線上</p>
-            </div>
-          </div>
-
-          <!-- Bio -->
-          <div class="md:col-span-7 space-y-4 text-center md:text-left">
-            <span class="inline-block px-3 py-1 rounded-full bg-sage-light text-sage-dark text-xs font-bold">ABOUT TUTOR</span>
-            <h2 class="text-2xl sm:text-3xl font-black text-ink">「每个孩子都有自己的開花速度，我陪他安心說出第一句英文。」</h2>
-            <p class="text-sm sm:text-base text-ink-soft leading-relaxed">
-              嗨，我是 Mia 老師！擁有多年兒童英語營隊、繪本故事屋與一對一家教互動教學經驗。我最擅長的，就是透過耐心傾聽、溫暖鼓勵和好玩的戲劇引導，讓原本害羞、怕唸錯的孩子放下壓力，慢慢露出自信的笑容。
-            </p>
-            <p class="text-sm sm:text-base text-ink-soft leading-relaxed">
-              我相信語言不是考卷上的選擇題，而是認識世界的另一扇窗。課堂上我會觀察孩子的個性與喜好，挑選他真正想聽的故事，讓學英文成為一週裡最期待的時光！
-            </p>
-            <div class="pt-3 flex flex-wrap justify-center md:justify-start gap-2.5 text-xs font-bold">
-              <span class="px-3.5 py-1.5 rounded-full bg-white border border-cream-dark text-ink-soft">🌱 擅長引導害羞型孩子</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white border border-cream-dark text-ink-soft">🎪 兒童營隊與戲劇互動經驗</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white border border-cream-dark text-ink-soft">📖 300+ 本私藏原版繪本</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= Interactive Booking Section ================= -->
-    <section id="booking" class="py-16 sm:py-24 bg-sage-light/60">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <span class="inline-block px-3.5 py-1 rounded-full bg-white text-sage-dark text-xs font-bold tracking-wider mb-3 shadow-sm">BOOK A TRIAL</span>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-ink mb-3">立即預約免費試聽諮詢與體驗課</h2>
-          <p class="text-ink-soft text-sm sm:text-base">選擇您方便的上課方式、課程方案與每週時段，送出後即為您保留並顯示確認資訊。</p>
-        </div>
-
-        <!-- Booking Form Card -->
-        <div class="bg-white rounded-[2rem] p-6 sm:p-10 shadow-soft border border-sage/15">
-          <form id="booking-form" class="space-y-7" novalidate>
-            <!-- Step 1: Teaching Mode & Plan -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label class="block text-sm font-bold text-ink mb-2">1. 授課方式 <span class="text-apricot">*</span></label>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <label class="cursor-pointer">
-                    <input type="radio" name="teachingMode" value="線上視訊互動" checked class="peer sr-only" />
-                    <div class="p-3.5 rounded-2xl border-2 border-cream-dark peer-checked:border-sage peer-checked:bg-sage-light/60 text-sm font-bold text-ink text-center transition">
-                      💻 線上視訊互動
-                    </div>
-                  </label>
-                  <label class="cursor-pointer">
-                    <input type="radio" name="teachingMode" value="台南地區到府／咖啡廳" class="peer sr-only" />
-                    <div class="p-3.5 rounded-2xl border-2 border-cream-dark peer-checked:border-sage peer-checked:bg-sage-light/60 text-sm font-bold text-ink text-center transition">
-                      🏡 台南到府／面對面
-                    </div>
-                  </label>
-                </div>
-              </div>
-
-              <div>
-                <label for="plan-select" class="block text-sm font-bold text-ink mb-2">2. 選擇課程方案 <span class="text-apricot">*</span></label>
-                <select id="plan-select" name="plan" required class="w-full px-4 py-3.5 rounded-2xl border-2 border-cream-dark bg-cream/40 focus:bg-white focus:border-sage focus:outline-none text-sm font-medium text-ink transition">
-                  <option value="幼兒啟蒙繪本班（3–5 歲，45 分鐘）">幼兒啟蒙繪本班（3–5 歲，45 分鐘）</option>
-                  <option value="兒童故事探索班（6–8 歲，60 分鐘）" selected>兒童故事探索班（6–8 歲，60 分鐘）</option>
-                  <option value="閱讀表達進階班（9–12 歲，60 分鐘）">閱讀表達進階班（9–12 歲，60 分鐘）</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Step 2: Date & Weekly Time Slot Picker -->
-            <div class="pt-2 border-t border-cream-dark">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                <label class="block text-sm font-bold text-ink">3. 選擇期望日期與可預約時段 <span class="text-apricot">*</span></label>
-                <span class="text-xs text-sage-dark font-medium">點擊下方時段按鈕即可選取</span>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-                <div>
-                  <label for="booking-date" class="block text-xs font-bold text-ink-soft mb-1.5">希望上課日期</label>
-                  <input type="date" id="booking-date" name="date" required class="w-full px-4 py-2.5 rounded-xl border-2 border-cream-dark bg-cream/40 focus:bg-white focus:border-sage focus:outline-none text-sm text-ink" />
-                </div>
-                <div class="sm:col-span-2 flex items-end">
-                  <div class="w-full px-4 py-2.5 rounded-xl bg-apricot-light/70 border border-apricot/30 text-xs sm:text-sm font-medium text-ink">
-                    已選取時段：<span id="selected-slot-label" class="font-bold text-apricot-dark">尚未選擇時段</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Day / Time Slot Grid -->
-              <div id="slot-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
-                <!-- Populated by JS -->
-              </div>
-              <input type="hidden" id="selected-slot-input" name="timeSlot" required />
-            </div>
-
-            <!-- Step 3: Parent & Child Info -->
-            <div class="pt-4 border-t border-cream-dark grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
-                <label for="parent-name" class="block text-sm font-bold text-ink mb-1.5">家長姓名 <span class="text-apricot">*</span></label>
-                <input type="text" id="parent-name" name="parentName" required placeholder="例如：林媽媽 / 陳先生" class="w-full px-4 py-3 rounded-xl border-2 border-cream-dark bg-cream/40 focus:bg-white focus:border-sage focus:outline-none text-sm" />
-              </div>
-
-              <div>
-                <label for="child-info" class="block text-sm font-bold text-ink mb-1.5">孩子暱稱與年齡 <span class="text-apricot">*</span></label>
-                <input type="text" id="child-info" name="childInfo" required placeholder="例如：小禾 / 6 歲" class="w-full px-4 py-3 rounded-xl border-2 border-cream-dark bg-cream/40 focus:bg-white focus:border-sage focus:outline-none text-sm" />
-              </div>
-
-              <div class="sm:col-span-2">
-                <label for="contact-info" class="block text-sm font-bold text-ink mb-1.5">聯絡方式（LINE ID / 電話 / Email） <span class="text-apricot">*</span></label>
-                <input type="text" id="contact-info" name="contact" required placeholder="方便老師聯繫確認體驗課連結或地點" class="w-full px-4 py-3 rounded-xl border-2 border-cream-dark bg-cream/40 focus:bg-white focus:border-sage focus:outline-none text-sm" />
-              </div>
-
-              <div class="sm:col-span-2">
-                <label for="notes" class="block text-sm font-bold text-ink mb-1.5">補充需求（選填）</label>
-                <textarea id="notes" name="notes" rows="3" placeholder="可分享孩子的英語接觸經驗、個性（例如比較慢熱），或喜歡的繪本主題（恐龍、動物、公主、冒險等）..." class="w-full px-4 py-3 rounded-xl border-2 border-cream-dark bg-cream/40 focus:bg-white focus:border-sage focus:outline-none text-sm resize-y"></textarea>
-              </div>
-            </div>
-
-            <!-- Inline Error Message Box (No alert()) -->
-            <div id="form-error" class="hidden px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium"></div>
-
-            <!-- Submit Button -->
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-              <p class="text-xs text-ink-soft">※ 預約資料僅儲存於您的瀏覽器供展示確認，不會自動扣款。</p>
-              <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-full bg-sage hover:bg-sage-dark text-white font-bold text-base shadow-lg hover:shadow-xl transition active:scale-95">
-                送出預約申請 ✨
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <!-- Booking Confirmation Card (Shown after submit) -->
-        <div id="confirmation-card" class="hidden mt-8 bg-white rounded-[2rem] p-6 sm:p-8 border-2 border-sage shadow-soft">
-          <div class="flex items-start justify-between gap-4 mb-4">
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-2xl bg-sage-light text-sage-dark flex items-center justify-center text-2xl shrink-0">🎉</div>
-              <div>
-                <h3 class="text-xl font-black text-ink">預約成功！我們已收到您的申請</h3>
-                <p class="text-xs sm:text-sm text-ink-soft">Mia 老師將在 24 小時內透過您留下的聯絡方式與您確認細節。</p>
-              </div>
-            </div>
-            <button type="button" id="close-confirm-btn" class="text-ink-soft hover:text-ink text-sm px-2 py-1 rounded-lg bg-cream-dark">收起</button>
-          </div>
-          <div id="confirmation-details" class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-cream rounded-2xl p-5 text-sm border border-cream-dark"></div>
-        </div>
-
-        <!-- My Bookings List (localStorage) -->
-        <div class="mt-12">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="text-lg sm:text-xl font-black text-ink flex items-center gap-2">
-              <span>📋 我的預約紀錄</span>
-              <span id="booking-count-badge" class="text-xs bg-white text-sage-dark border border-sage/20 px-2.5 py-0.5 rounded-full">0</span>
-            </h3>
-            <span class="text-xs text-ink-soft">資料儲存於本機瀏覽器</span>
-          </div>
-          <div id="bookings-list" class="space-y-3">
-            <!-- Populated by JS -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= Testimonials ================= -->
-    <section id="testimonials" class="py-16 sm:py-24 bg-white">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <span class="inline-block px-3.5 py-1 rounded-full bg-skysoft-light text-skysoft text-xs font-bold tracking-wider mb-3">TESTIMONIALS</span>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-ink mb-4">聽聽爸爸媽媽們怎麼說</h2>
-          <p class="text-ink-soft text-sm sm:text-base">看見孩子從害羞觀望到主動分享故事，是我們最大的成就感。</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="bg-cream rounded-3xl p-7 border border-cream-dark shadow-card flex flex-col">
-            <div class="text-apricot text-sm mb-3 tracking-widest">★★★★★</div>
-            <p class="text-sm text-ink leading-relaxed mb-5 flex-1">
-              「妹妹原本非常怕生，上第一堂課連鏡頭都不敢看。但 Mia 老師非常有耐心，拿著恐龍手偶跟她打招呼，第三週開始她居然會自己拿著繪本學老師講故事，真的超感動！」
-            </p>
-            <div class="pt-4 border-t border-cream-dark flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-sage-light text-sage-dark font-bold flex items-center justify-center text-sm">陳</div>
-              <div>
-                <p class="font-bold text-sm text-ink">陳媽媽</p>
-                <p class="text-xs text-ink-soft">小葵（4 歲）· 幼兒啟蒙繪本班</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-cream rounded-3xl p-7 border border-cream-dark shadow-card flex flex-col">
-            <div class="text-apricot text-sm mb-3 tracking-widest">★★★★★</div>
-            <p class="text-sm text-ink leading-relaxed mb-5 flex-1">
-              「比起補習班背單字，孩子更期待每週一小時的繪本探索課。老師會搭配台南家裡附近的生活經驗舉例，課後回饋單寫得很用心，我們也能跟著陪讀！」
-            </p>
-            <div class="pt-4 border-t border-cream-dark flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-apricot-light text-apricot-dark font-bold flex items-center justify-center text-sm">林</div>
-              <div>
-                <p class="font-bold text-sm text-ink">林爸爸</p>
-                <p class="text-xs text-ink-soft">阿哲（7 歲）· 兒童故事探索班</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-cream rounded-3xl p-7 border border-cream-dark shadow-card flex flex-col">
-            <div class="text-apricot text-sm mb-3 tracking-widest">★★★★★</div>
-            <p class="text-sm text-ink leading-relaxed mb-5 flex-1">
-              「哥哥英文有一些基礎但不敢開口說長句。上了閱讀表達進階班後，老師常引導他自己想不同的故事結局，現在他在學校英文課發表變得超有自信！」
-            </p>
-            <div class="pt-4 border-t border-cream-dark flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-skysoft-light text-skysoft font-bold flex items-center justify-center text-sm">黃</div>
-              <div>
-                <p class="font-bold text-sm text-ink">黃媽媽</p>
-                <p class="text-xs text-ink-soft">Leo（10 歲）· 閱讀表達進階班</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= FAQ Accordion ================= -->
-    <section id="faq" class="py-16 sm:py-24 bg-cream-dark/40">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-10 sm:mb-12">
-          <span class="inline-block px-3.5 py-1 rounded-full bg-sage-light text-sage-dark text-xs font-bold tracking-wider mb-3">FAQ</span>
-          <h2 class="text-2xl sm:text-3xl font-black text-ink mb-3">家長常見問題</h2>
-          <p class="text-ink-soft text-sm sm:text-base">點擊題目即可展開查看詳細說明。</p>
-        </div>
-
-        <div class="space-y-3.5" id="faq-container">
-          <div class="faq-item bg-white rounded-2xl border border-cream-dark shadow-sm overflow-hidden">
-            <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-ink hover:bg-cream/50 transition">
-              <span>Q1. 孩子完全沒學過英文，也可以上繪本課嗎？</span>
-              <svg class="faq-icon w-5 h-5 text-sage shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div class="faq-content px-6 text-sm text-ink-soft leading-relaxed">
-              <div class="pb-5 pt-1 border-t border-cream-dark/70">
-                完全可以！繪本最大的魅力就是「用圖像說故事」。即使孩子還不懂英文單字，也能透過插畫、老師生動的表情與肢體動作輕鬆理解內容，在完全沒有壓力的狀態下自然吸收語感。
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item bg-white rounded-2xl border border-cream-dark shadow-sm overflow-hidden">
-            <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-ink hover:bg-cream/50 transition">
-              <span>Q2. 需要家長自己先買繪本或教材嗎？</span>
-              <svg class="faq-icon w-5 h-5 text-sage shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div class="faq-content px-6 text-sm text-ink-soft leading-relaxed">
-              <div class="pb-5 pt-1 border-t border-cream-dark/70">
-                不需要喔！台南面對面課程會由老師攜帶實體原版繪本與互動教具；線上視訊課程則會使用合法授權電子繪本畫面共享與螢幕互動遊戲，您只要準備輕鬆的心情就可以了。
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item bg-white rounded-2xl border border-cream-dark shadow-sm overflow-hidden">
-            <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-ink hover:bg-cream/50 transition">
-              <span>Q3. 如果臨時有事或孩子生病需要請假，怎麼改期？</span>
-              <svg class="faq-icon w-5 h-5 text-sage shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div class="faq-content px-6 text-sm text-ink-soft leading-relaxed">
-              <div class="pb-5 pt-1 border-t border-cream-dark/70">
-                請於開課前 24 小時透過 LINE 通知老師，即可免費為您調整至當週或下週其他可預約時段。若遇突發狀況（如發燒），也請第一時間告知，我們會以孩子的健康為最優先考量彈性協助補課。
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item bg-white rounded-2xl border border-cream-dark shadow-sm overflow-hidden">
-            <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-ink hover:bg-cream/50 transition">
-              <span>Q4. 台南面對面授課的範圍有哪些地區？</span>
-              <svg class="faq-icon w-5 h-5 text-sage shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div class="faq-content px-6 text-sm text-ink-soft leading-relaxed">
-              <div class="pb-5 pt-1 border-t border-cream-dark/70">
-                目前主要服務台南市東區、中西區、北區、安平區與永康區等鄰近範圍，可到府或約在安靜友善的親子咖啡廳／圖書館閱讀區。若距離較遠，也歡迎選擇我們互動性超高的線上視訊課程！
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ================= Footer ================= -->
-  <footer class="bg-ink text-cream/90 py-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
-        <div>
-          <div class="flex items-center gap-2 mb-3">
-            <span class="text-xl">🌱</span>
-            <span class="font-display font-extrabold text-xl text-white">StorySprout 繪本英語家教</span>
-          </div>
-          <p class="text-sm text-cream/70 leading-relaxed">
-            陪伴 3–12 歲孩子在經典繪本與遊戲互動中，自然習得英語語感，快樂開口說英文。
-          </p>
-        </div>
-
-        <div>
-          <h4 class="font-bold text-white mb-3 text-sm tracking-wider">授課區域與方式</h4>
-          <ul class="space-y-2 text-sm text-cream/70">
-            <li>📍 台南地區（到府 / 友善咖啡廳面對面）</li>
-            <li>💻 全球線上視訊一對一（Zoom / Google Meet）</li>
-            <li>🕒 週一至週日彈性預約時段</li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="font-bold text-white mb-3 text-sm tracking-wider">聯絡資訊</h4>
-          <ul class="space-y-2 text-sm text-cream/70">
-            <li>LINE ID：@storysprout.tw（示範）</li>
-            <li>Email：hello@storysprout.example</li>
-            <li><a href="#booking" class="text-apricot hover:underline font-medium">→ 立即預約免費試聽諮詢</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="pt-6 text-center text-xs text-cream/50">
-        © 2026 StorySprout 繪本英語家教. All rights reserved.
+      <div class="flex flex-wrap items-center gap-5 pt-2 text-sm text-ink/70 font-medium">
+        <span>✓ 線上 / 彈性時段</span>
+        <span>✓ 依年齡挑選繪本</span>
+        <span>✓ 課後附學習小卡回饋</span>
       </div>
     </div>
+
+    <!-- 繪本主題插畫卡片 -->
+    <div class="relative">
+      <div class="bg-white rounded-[2rem] p-6 sm:p-8 soft-card border border-sage/15 relative overflow-hidden">
+        <div class="w-24 h-24 rounded-full bg-sun-light absolute -top-6 -right-6"></div>
+        <div class="w-20 h-20 rounded-full bg-sky-light absolute -bottom-6 -left-6"></div>
+        <svg viewBox="0 0 360 260" class="w-full h-auto relative z-10" xmlns="http://www.w3.org/2000/svg">
+          <rect x="35" y="185" width="290" height="22" rx="11" fill="#EDF3EE"/>
+          <path d="M80 185 C80 130, 145 120, 180 140 L180 198 C145 182, 95 190, 80 185Z" fill="#FEF3E7" stroke="#F4A261" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M280 185 C280 130, 215 120, 180 140 L180 198 C215 182, 265 190, 280 185Z" fill="#EDF7FC" stroke="#8ECAE6" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="180" y1="140" x2="180" y2="198" stroke="#5F7E62" stroke-width="3"/>
+          <circle cx="132" cy="100" r="24" fill="#F4A261" opacity="0.25"/>
+          <circle cx="235" cy="86" r="18" fill="#8ECAE6" opacity="0.35"/>
+          <path d="M180 120 Q168 78 135 72 Q158 106 180 120Z" fill="#86A789"/>
+          <path d="M180 120 Q192 66 226 60 Q204 100 180 120Z" fill="#5F7E62"/>
+          <line x1="180" y1="140" x2="180" y2="75" stroke="#5F7E62" stroke-width="4" stroke-linecap="round"/>
+          <text x="108" y="64" font-size="20" fill="#F4A261" font-weight="bold">Hello!</text>
+          <text x="218" y="108" font-size="16" fill="#5F7E62" font-weight="bold">Story</text>
+        </svg>
+        <div class="mt-4 bg-cream rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold text-sage-dark">即時連線 Google 試算表</p>
+            <p class="text-sm font-bold text-ink">送出預約後自動寫入排課資料庫</p>
+          </div>
+          <span id="db-status-dot" class="px-3 py-1 rounded-full bg-sage-light text-sage-dark text-xs font-bold shrink-0">連線中...</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 教學特色 -->
+  <section id="features" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <p class="text-sage-dark font-bold text-sm mb-1">WHY STORYSPROUT</p>
+      <h2 class="text-2xl sm:text-3xl font-black">為什麼孩子喜歡沉浸式繪本英語？</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-3xl p-6 soft-card border border-sage/10">
+        <div class="w-12 h-12 rounded-2xl bg-sun-light flex items-center justify-center text-2xl mb-4">🎭</div>
+        <h3 class="font-bold text-lg mb-2">全英語情境引導</h3>
+        <p class="text-sm text-ink/70 leading-relaxed">搭配豐富肢體動作、聲音表情與圖畫線索，就算零基礎的孩子也能秒懂故事、自然跟讀。</p>
+      </div>
+      <div class="bg-white rounded-3xl p-6 soft-card border border-sage/10">
+        <div class="w-12 h-12 rounded-2xl bg-sage-light flex items-center justify-center text-2xl mb-4">🗣️</div>
+        <h3 class="font-bold text-lg mb-2">高互動開口練習</h3>
+        <p class="text-sm text-ink/70 leading-relaxed">不照本宣科唸課文，而是透過「找一找、猜一猜、換你演」讓孩子整堂課都在開心表達。</p>
+      </div>
+      <div class="bg-white rounded-3xl p-6 soft-card border border-sage/10">
+        <div class="w-12 h-12 rounded-2xl bg-sky-light flex items-center justify-center text-2xl mb-4">💌</div>
+        <h3 class="font-bold text-lg mb-2">課後專屬共讀回饋</h3>
+        <p class="text-sm text-ink/70 leading-relaxed">每次課後整理當日繪本重點句型與親子共讀小遊戲，讓學習自然延伸到日常生活。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 課程方案（由試算表動態載入） -->
+  <section id="courses" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <p class="text-sun font-bold text-sm mb-1">COURSES</p>
+      <h2 class="text-2xl sm:text-3xl font-black">課程方案</h2>
+      <p class="text-sm text-ink/65 mt-2">方案資料同步自老師的 Google 試算表，點擊即可帶入預約表單</p>
+    </div>
+
+    <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="col-span-full text-center py-8 text-ink/60 text-sm">正在從 Google 試算表載入最新課程方案...</div>
+    </div>
+  </section>
+
+  <!-- 關於老師 -->
+  <section id="teacher" class="max-w-5xl mx-auto px-4 sm:px-6 py-14">
+    <div class="bg-white rounded-[2rem] p-6 sm:p-10 soft-card border border-sage/15 flex flex-col md:flex-row items-center gap-8">
+      <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-sage-light flex items-center justify-center text-6xl shrink-0 border-4 border-cream shadow-sm">
+        👩‍🏫
+      </div>
+      <div class="space-y-3 text-center md:text-left">
+        <span class="inline-block px-3 py-1 rounded-full bg-sun-light text-sun text-xs font-bold">你的繪本說故事老師</span>
+        <h2 class="text-2xl font-black">用溫柔與創意，陪每個孩子長出英語自信</h2>
+        <p class="text-ink/75 text-sm sm:text-base leading-relaxed">
+          喜歡透過經典英語繪本、歌謠與手作延伸活動，為孩子打造沒有壓力的全英語環境。無論孩子是害羞怕開口，還是已經能唸簡單句子，我們都會依照孩子的步調與興趣客製化選書。
+        </p>
+        <div class="flex flex-wrap justify-center md:justify-start gap-2 pt-1 text-xs font-bold text-sage-dark">
+          <span class="px-3 py-1 rounded-full bg-sage-light">一對一客製選書</span>
+          <span class="px-3 py-1 rounded-full bg-sage-light">自然發音融入故事</span>
+          <span class="px-3 py-1 rounded-full bg-sage-light">耐心鼓勵開口</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 預約表單（POST 到 Google 試算表） -->
+  <section id="booking" class="max-w-4xl mx-auto px-4 sm:px-6 py-14">
+    <div class="bg-white rounded-[2rem] p-6 sm:p-10 soft-card border border-sage/15">
+      <div class="text-center mb-8">
+        <p class="text-sage-dark font-bold text-sm mb-1">BOOKING</p>
+        <h2 class="text-2xl sm:text-3xl font-black">預約體驗 / 正式課程</h2>
+        <p class="text-sm text-ink/65 mt-2">填寫完成後將直接寫入 Google 試算表，老師確認後會透過 LINE / 電話聯繫您</p>
+      </div>
+
+      <!-- 成功提示卡片 -->
+      <div id="booking-success" class="hidden mb-6 p-5 rounded-2xl bg-sage-light border border-sage/40 text-sage-dark">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="font-black text-lg mb-1">🎉 預約已成功送出！</h3>
+            <p class="text-sm" id="booking-success-detail"></p>
+          </div>
+          <button type="button" id="close-success" class="text-sm font-bold px-2 py-1 rounded-lg hover:bg-white/60">✕</button>
+        </div>
+      </div>
+
+      <!-- 錯誤提示 -->
+      <div id="booking-error" class="hidden mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium"></div>
+
+      <form id="booking-form" class="space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold mb-1.5">家長姓名 <span class="text-sun">*</span></label>
+            <input type="text" id="parentName" required placeholder="例如：林媽媽 / 陳先生"
+              class="w-full px-4 py-2.5 rounded-xl border border-sage/30 focus:outline-none focus:ring-2 focus:ring-sage bg-cream/40" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold mb-1.5">聯絡電話 / LINE ID <span class="text-sun">*</span></label>
+            <input type="text" id="contact" required placeholder="例如：0912-345-678 或 line_id"
+              class="w-full px-4 py-2.5 rounded-xl border border-sage/30 focus:outline-none focus:ring-2 focus:ring-sage bg-cream/40" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-sm font-bold mb-1.5">電子郵件</label>
+            <input type="email" id="email" placeholder="example@mail.com"
+              class="w-full px-4 py-2.5 rounded-xl border border-sage/30 focus:outline-none focus:ring-2 focus:ring-sage bg-cream/40" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold mb-1.5">小朋友姓名 <span class="text-sun">*</span></label>
+            <input type="text" id="childName" required placeholder="例如：小禾 / Mia"
+              class="w-full px-4 py-2.5 rounded-xl border border-sage/30 focus:outline-none focus:ring-2 focus:ring-sage bg-cream/40" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold mb-1.5">年齡 / 年級</label>
+            <input type="text" id="childAge" placeholder="例如：6歲 / 大班"
+              class="w-full px-4 py-2.5 rounded-xl border border-sage/30 focus:outline-none focus:ring-2 focus:ring-sage bg-cream/40" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold mb-1.5">選擇課程方案 <span class="text-sun">*</span></label>
+            <select id="course" required
+              class="w-full px-4 py-2.5 rounded-xl border border-sage/30 focus:outline-none focus:ring-2 focus:ring-sage bg-cream/40">
+              <option value="">載入中...</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-bold mb-1.5">預約日期 <span class="text-sun">*</span></label>
+            <input type="date" id="bookingDate" required
+              class="w-full px-4 py-2.5 rounded-xl border border-sage/30 focus:outline-none focus:ring-2 focus:ring-sage bg-cream/40" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold mb-2">選擇上課時段 <span class="text-sun">*</span></label>
+          <div id="slots-container" class="flex flex-wrap gap-2">
+            <span class="text-sm text-ink/60">正在載入開放時段...</span>
+          </div>
+          <input type="hidden" id="timeSlot" required />
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold mb-1.5">學習目標 / 孩子喜好備註</label>
+          <textarea id="note" rows="3" placeholder="例如：孩子喜歡動物或車車主題、目前完全零基礎、希望先培養對英語的興趣..."
+            class="w-full px-4 py-2.5 rounded-xl border border-sage/30 focus:outline-none focus:ring-2 focus:ring-sage bg-cream/40"></textarea>
+        </div>
+
+        <button type="submit" id="submit-btn"
+          class="w-full py-3.5 rounded-full bg-sun text-white font-black text-base hover:opacity-95 transition shadow-md disabled:opacity-60 disabled:cursor-not-allowed">
+          確認送出預約
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 查詢 / 取消預約 -->
+  <section id="my-bookings" class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <div class="bg-white rounded-[2rem] p-6 sm:p-8 soft-card border border-sage/15">
+      <h2 class="text-xl font-black mb-1">🔎 查詢 / 取消我的預約</h2>
+      <p class="text-sm text-ink/65 mb-4">輸入預約時填寫的「聯絡電話 / LINE ID」或「電子郵件」即可查詢即時狀態</p>
+
+      <div class="flex flex-col sm:flex-row gap-2 mb-5">
+        <input type="text" id="query-contact" placeholder="請輸入電話、LINE ID 或 Email"
+          class="flex-1 px-4 py-2.5 rounded-xl border border-sage/30 focus:outline-none focus:ring-2 focus:ring-sage bg-cream/40 text-sm" />
+        <button type="button" id="btn-query-bookings"
+          class="px-6 py-2.5 rounded-xl bg-sage-dark text-white font-bold text-sm hover:bg-sage transition shrink-0">
+          查詢預約
+        </button>
+      </div>
+
+      <div id="query-results" class="space-y-3 text-sm"></div>
+    </div>
+  </section>
+
+  <!-- 常見問題 FAQ -->
+  <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-14">
+    <div class="text-center mb-8">
+      <p class="text-sage-dark font-bold text-sm mb-1">FAQ</p>
+      <h2 class="text-2xl sm:text-3xl font-black">常見問題</h2>
+    </div>
+
+    <div class="space-y-3">
+      <div class="faq-item bg-white rounded-2xl border border-sage/15 overflow-hidden">
+        <button type="button" class="faq-toggle w-full px-5 py-4 text-left font-bold flex items-center justify-between gap-3">
+          <span>孩子完全沒有學過英文，適合上繪本課嗎？</span>
+          <span class="faq-icon text-xl text-sage-dark transition-transform duration-200">+</span>
+        </button>
+        <div class="faq-content px-5 text-sm text-ink/75 leading-relaxed">
+          <p class="pb-4">非常適合！我們會從圖文比例高、重複句型強的經典繪本開始，透過豐富的圖畫提示、表情與聲音引導，讓孩子先聽懂、再自然跟著說出來。</p>
+        </div>
+      </div>
+
+      <div class="faq-item bg-white rounded-2xl border border-sage/15 overflow-hidden">
+        <button type="button" class="faq-toggle w-full px-5 py-4 text-left font-bold flex items-center justify-between gap-3">
+          <span>上課前家長需要自己買繪本嗎？</span>
+          <span class="faq-icon text-xl text-sage-dark transition-transform duration-200">+</span>
+        </button>
+        <div class="faq-content px-5 text-sm text-ink/75 leading-relaxed">
+          <p class="pb-4">不需要。老師會準備好當日課程素材與共讀畫面，課後若家長想在家陪孩子重讀，也會提供繪本推薦清單。</p>
+        </div>
+      </div>
+
+      <div class="faq-item bg-white rounded-2xl border border-sage/15 overflow-hidden">
+        <button type="button" class="faq-toggle w-full px-5 py-4 text-left font-bold flex items-center justify-between gap-3">
+          <span>如果需要改期或取消預約怎麼辦？</span>
+          <span class="faq-icon text-xl text-sage-dark transition-transform duration-200">+</span>
+        </button>
+        <div class="faq-content px-5 text-sm text-ink/75 leading-relaxed">
+          <p class="pb-4">您可以直接在本頁上方的「查詢 / 取消我的預約」區塊輸入聯絡資訊取消預約，或直接透過 LINE 通知老師協助調整時段。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer class="bg-white border-t border-sage/20 py-8 text-center text-sm text-ink/65">
+    <p class="font-bold text-sage-dark mb-1">🌱 StorySprout 繪本英語家教</p>
+    <p>© 2026 StorySprout. 沉浸式兒童英語繪本學習</p>
   </footer>
 
-  <!-- ================= JavaScript Interactions ================= -->
   <script>
-    (function () {
-      const STORAGE_KEY = 'storysprout_bookings_v1';
+    // ✅ 已填入你的 Google Apps Script 網頁應用程式 API 網址
+    const API_URL = "https://script.google.com/macros/s/AKfycbwxES7NRvfs4dYPmrv-4CX5u6Tcjo7zobWtRcxtr1ZYbleNn44phXzq_3ozYuBoi4lIyw/exec";
 
-      // 1. Mobile Menu Toggle
-      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const iconOpen = document.getElementById('icon-open');
-      const iconClose = document.getElementById('icon-close');
-
-      function toggleMobileMenu(forceClose = false) {
-        const isHidden = mobileMenu.classList.contains('hidden');
-        const shouldOpen = forceClose ? false : isHidden;
-        mobileMenu.classList.toggle('hidden', !shouldOpen);
-        iconOpen.classList.toggle('hidden', shouldOpen);
-        iconClose.classList.toggle('hidden', !shouldOpen);
+    // 備援預設資料（若網路暫時無法連線至試算表時顯示）
+    const FALLBACK_COURSES = [
+      {
+        "課程名稱": "體驗課 - 繪本故事屋",
+        "適合年齡": "3-10 歲",
+        "時長(分鐘)": 30,
+        "方案說明": "評估孩子興趣與英語程度，透過一本互動繪本體驗全英語情境教學。",
+        "費用(TWD)": 350
+      },
+      {
+        "課程名稱": "一對一沉浸式繪本啟蒙",
+        "適合年齡": "3-6 歲",
+        "時長(分鐘)": 40,
+        "方案說明": "搭配歌謠、遊戲與經典繪本，輕鬆建立語感與開口自信。",
+        "費用(TWD)": 650
+      },
+      {
+        "課程名稱": "主題式繪本讀寫進階",
+        "適合年齡": "6-10 歲",
+        "時長(分鐘)": 50,
+        "方案說明": "從繪本閱讀延伸至自然發音、句型口說表達與創意小書製作。",
+        "費用(TWD)": 800
       }
+    ];
 
-      mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
-      document.querySelectorAll('.mobile-link').forEach(link => {
-        link.addEventListener('click', () => toggleMobileMenu(true));
+    const FALLBACK_SLOTS = [
+      { "星期": "週二", "時段": "18:30 - 19:30" },
+      { "星期": "週三", "時段": "19:00 - 20:00" },
+      { "星期": "週五", "時段": "18:30 - 19:30" },
+      { "星期": "週六", "時段": "10:00 - 11:00" },
+      { "星期": "週六", "時段": "14:00 - 15:00" },
+      { "星期": "週日", "時段": "10:00 - 11:00" }
+    ];
+
+    // DOM 元素
+    const dbStatusDot = document.getElementById("db-status-dot");
+    const coursesGrid = document.getElementById("courses-grid");
+    const courseSelect = document.getElementById("course");
+    const slotsContainer = document.getElementById("slots-container");
+    const timeSlotInput = document.getElementById("timeSlot");
+    const bookingDateInput = document.getElementById("bookingDate");
+    const bookingForm = document.getElementById("booking-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const bookingSuccess = document.getElementById("booking-success");
+    const bookingSuccessDetail = document.getElementById("booking-success-detail");
+    const bookingError = document.getElementById("booking-error");
+    const closeSuccessBtn = document.getElementById("close-success");
+    const queryInput = document.getElementById("query-contact");
+    const queryBtn = document.getElementById("btn-query-bookings");
+    const queryResults = document.getElementById("query-results");
+
+    // 預設日期為明天，並限制最小可選日期為今天
+    const today = new Date();
+    const todayStr = today.toISOString().split("T")[0];
+    const tomorrow = new Date(today.getTime() + 86400000);
+    bookingDateInput.min = todayStr;
+    bookingDateInput.value = tomorrow.toISOString().split("T")[0];
+
+    // 手機選單開關
+    document.getElementById("menu-toggle").addEventListener("click", () => {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    });
+
+    // FAQ 手風琴
+    document.querySelectorAll(".faq-toggle").forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.closest(".faq-item").classList.toggle("open");
       });
+    });
 
-      // 2. Plan Card Buttons -> Scroll & Pre-select Plan
-      const planSelect = document.getElementById('plan-select');
-      const bookingSection = document.getElementById('booking');
+    // 關閉成功通知
+    closeSuccessBtn.addEventListener("click", () => {
+      bookingSuccess.classList.add("hidden");
+    });
 
-      document.querySelectorAll('.select-plan-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const planName = btn.dataset.plan;
-          if (planName && planSelect) {
-            planSelect.value = planName;
-            planSelect.classList.add('ring-2', 'ring-apricot');
-            setTimeout(() => planSelect.classList.remove('ring-2', 'ring-apricot'), 1500);
-          }
-          bookingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-      });
+    // 渲染課程方案卡片與下拉選單
+    function renderCourses(courses) {
+      coursesGrid.innerHTML = "";
+      courseSelect.innerHTML = `<option value="">請選擇課程方案</option>`;
 
-      // 3. Weekly Time Slots Generator
-      const slotGrid = document.getElementById('slot-grid');
-      const selectedSlotLabel = document.getElementById('selected-slot-label');
-      const selectedSlotInput = document.getElementById('selected-slot-input');
+      courses.forEach((c, idx) => {
+        const name = c["課程名稱"] || "課程方案";
+        const age = c["適合年齡"] || "3-10 歲";
+        const duration = c["時長(分鐘)"] || 40;
+        const desc = c["方案說明"] || "";
+        const price = Number(c["費用(TWD)"] || 0).toLocaleString();
 
-      const weeklySlots = [
-        '週一 16:30–17:30',
-        '週一 19:00–20:00',
-        '週二 17:00–18:00',
-        '週三 14:30–15:30',
-        '週三 16:30–17:30',
-        '週四 17:00–18:00',
-        '週五 16:30–17:30',
-        '週五 19:00–20:00',
-        '週六 09:30–10:30',
-        '週六 14:00–15:00',
-        '週日 10:00–11:00',
-        '週日 15:00–16:00'
-      ];
-
-      function renderSlots() {
-        slotGrid.innerHTML = '';
-        weeklySlots.forEach(slot => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'slot-btn px-3 py-2.5 rounded-xl border-2 border-cream-dark bg-cream/50 text-xs sm:text-sm font-bold text-ink-soft hover:border-sage hover:text-sage-dark transition text-center';
-          btn.textContent = slot;
-          btn.addEventListener('click', () => {
-            document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
-            btn.classList.add('selected');
-            selectedSlotInput.value = slot;
-            selectedSlotLabel.textContent = slot;
-          });
-          slotGrid.appendChild(btn);
-        });
-      }
-      renderSlots();
-
-      // Default booking date to tomorrow
-      const dateInput = document.getElementById('booking-date');
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      const yyyy = tomorrow.getFullYear();
-      const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
-      const dd = String(tomorrow.getDate()).padStart(2, '0');
-      dateInput.value = `${yyyy}-${mm}-${dd}`;
-      dateInput.min = `${yyyy}-${mm}-${dd}`;
-
-      // 4. localStorage Bookings Management
-      const bookingForm = document.getElementById('booking-form');
-      const formError = document.getElementById('form-error');
-      const confirmationCard = document.getElementById('confirmation-card');
-      const confirmationDetails = document.getElementById('confirmation-details');
-      const closeConfirmBtn = document.getElementById('close-confirm-btn');
-      const bookingsList = document.getElementById('bookings-list');
-      const bookingCountBadge = document.getElementById('booking-count-badge');
-
-      function loadBookings() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          return raw ? JSON.parse(raw) : [];
-        } catch (e) {
-          return [];
-        }
-      }
-
-      function saveBookings(list) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-        } catch (e) {
-          // Ignore storage quota errors
-        }
-      }
-
-      function escapeHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function renderBookings() {
-        const list = loadBookings();
-        bookingCountBadge.textContent = list.length;
-
-        if (!list.length) {
-          bookingsList.innerHTML = `
-            <div class="bg-white/70 rounded-2xl p-6 text-center text-sm text-ink-soft border border-dashed border-sage/30">
-              目前尚未有預約紀錄。歡迎在上方填寫表單預約免費試聽課！
+        // 卡片
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-3xl p-6 soft-card border border-sage/15 flex flex-col justify-between";
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full ${idx === 0 ? 'bg-sun-light text-sun' : 'bg-sage-light text-sage-dark'} text-xs font-bold">${age}</span>
+              <span class="text-xs font-bold text-ink/55">${duration} 分鐘</span>
             </div>
-          `;
-          return;
-        }
-
-        bookingsList.innerHTML = list.map(item => `
-          <div class="bg-white rounded-2xl p-5 border border-cream-dark shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-sage-light text-sage-dark">#${escapeHtml(item.id)}</span>
-                <span class="font-bold text-ink text-sm sm:text-base">${escapeHtml(item.plan)}</span>
-              </div>
-              <p class="text-xs sm:text-sm text-ink-soft">
-                📅 ${escapeHtml(item.date)}（${escapeHtml(item.timeSlot)}） · ${escapeHtml(item.teachingMode)}
-              </p>
-              <p class="text-xs text-ink-soft">
-                家長：${escapeHtml(item.parentName)} ｜ 孩子：${escapeHtml(item.childInfo)} ｜ 聯絡：${escapeHtml(item.contact)}
-              </p>
-              ${item.notes ? `<p class="text-xs text-sage-dark bg-sage-light/50 px-2.5 py-1 rounded-lg inline-block mt-1">備註：${escapeHtml(item.notes)}</p>` : ''}
+            <h3 class="font-black text-xl mb-2">${name}</h3>
+            <p class="text-sm text-ink/70 leading-relaxed mb-5">${desc}</p>
+          </div>
+          <div>
+            <div class="flex items-baseline gap-1 mb-4">
+              <span class="text-2xl font-black text-sage-dark">NT$ ${price}</span>
+              <span class="text-xs text-ink/50">/ 堂</span>
             </div>
-            <button type="button" data-id="${escapeHtml(item.id)}" class="cancel-booking-btn shrink-0 px-4 py-2 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition">
-              取消預約
+            <button type="button" data-course="${name}"
+              class="choose-course-btn w-full py-2.5 rounded-full bg-cream border border-sage/40 text-sage-dark font-bold text-sm hover:bg-sage-dark hover:text-white transition">
+              選擇此方案
             </button>
           </div>
-        `).join('');
+        `;
+        coursesGrid.appendChild(card);
 
-        document.querySelectorAll('.cancel-booking-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const idToRemove = btn.dataset.id;
-            const updated = loadBookings().filter(b => b.id !== idToRemove);
-            saveBookings(updated);
-            renderBookings();
+        // 下拉選項
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = `${name}（${duration} 分鐘 / NT$ ${price}）`;
+        courseSelect.appendChild(opt);
+      });
+
+      // 綁定「選擇此方案」自動捲動並預選
+      document.querySelectorAll(".choose-course-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          courseSelect.value = btn.dataset.course;
+          document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    }
+
+    // 渲染可預約時段按鈕
+    function renderSlots(slots) {
+      slotsContainer.innerHTML = "";
+      timeSlotInput.value = "";
+
+      if (!slots.length) {
+        slotsContainer.innerHTML = `<span class="text-sm text-ink/60">目前暫無開放時段</span>`;
+        return;
+      }
+
+      slots.forEach(s => {
+        const day = s["星期"] ? `${s["星期"]} ` : "";
+        const time = s["時段"] || "";
+        const label = `${day}${time}`.trim();
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "slot-btn px-4 py-2 rounded-full border border-sage/35 bg-white text-sm font-medium hover:border-sage-dark transition";
+        btn.textContent = label;
+        btn.dataset.slot = time || label;
+
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".slot-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          timeSlotInput.value = btn.dataset.slot;
+        });
+
+        slotsContainer.appendChild(btn);
+      });
+    }
+
+    // 初始化：向 Google Apps Script 取得上架課程與開放時段
+    async function loadInitData() {
+      try {
+        const res = await fetch(`${API_URL}?action=init`);
+        const json = await res.json();
+        if (json.success && json.data) {
+          const courses = json.data.courses?.length ? json.data.courses : FALLBACK_COURSES;
+          const slots = json.data.slots?.length ? json.data.slots : FALLBACK_SLOTS;
+          renderCourses(courses);
+          renderSlots(slots);
+          dbStatusDot.textContent = "已連線";
+          dbStatusDot.className = "px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold shrink-0";
+        } else {
+          throw new Error(json.error || "資料格式錯誤");
+        }
+      } catch (err) {
+        console.warn("試算表載入失敗，改用預設資料：", err);
+        renderCourses(FALLBACK_COURSES);
+        renderSlots(FALLBACK_SLOTS);
+        dbStatusDot.textContent = "離線預設";
+        dbStatusDot.className = "px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-bold shrink-0";
+      }
+    }
+
+    // 送出新預約
+    bookingForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      bookingError.classList.add("hidden");
+      bookingSuccess.classList.add("hidden");
+
+      if (!timeSlotInput.value) {
+        bookingError.textContent = "請先點選一個「上課時段」再送出預約！";
+        bookingError.classList.remove("hidden");
+        return;
+      }
+
+      const payload = {
+        action: "createBooking",
+        parentName: document.getElementById("parentName").value.trim(),
+        contact: document.getElementById("contact").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        childName: document.getElementById("childName").value.trim(),
+        childAge: document.getElementById("childAge").value.trim(),
+        course: courseSelect.value,
+        date: bookingDateInput.value,
+        timeSlot: timeSlotInput.value,
+        note: document.getElementById("note").value.trim()
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "正在寫入預約資料...";
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+
+        if (!result.success) {
+          throw new Error(result.error || "預約送出失敗，請稍後再試");
+        }
+
+        bookingSuccessDetail.textContent = `預約編號：${result.bookingId}｜${payload.childName}（${payload.course}）｜${payload.date} ${payload.timeSlot}。老師確認後將盡快與您聯繫！`;
+        bookingSuccess.classList.remove("hidden");
+        queryInput.value = payload.contact;
+        bookingForm.reset();
+        bookingDateInput.value = tomorrow.toISOString().split("T")[0];
+        document.querySelectorAll(".slot-btn").forEach(b => b.classList.remove("active"));
+        timeSlotInput.value = "";
+        bookingSuccess.scrollIntoView({ behavior: "smooth", block: "center" });
+      } catch (err) {
+        bookingError.textContent = err.message;
+        bookingError.classList.remove("hidden");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "確認送出預約";
+      }
+    });
+
+    // 查詢預約紀錄
+    async function queryBookings() {
+      const contact = queryInput.value.trim();
+      if (!contact) {
+        queryResults.innerHTML = `<p class="text-sun font-medium">請先輸入聯絡電話、LINE ID 或 Email。</p>`;
+        return;
+      }
+
+      queryResults.innerHTML = `<p class="text-ink/60">查詢中...</p>`;
+
+      try {
+        const res = await fetch(`${API_URL}?action=bookings&contact=${encodeURIComponent(contact)}`);
+        const json = await res.json();
+
+        if (!json.success) {
+          throw new Error(json.error || "查詢失敗");
+        }
+
+        const list = json.data || [];
+        if (!list.length) {
+          queryResults.innerHTML = `<p class="text-ink/60">找不到符合「${contact}」的預約紀錄。</p>`;
+          return;
+        }
+
+        queryResults.innerHTML = list.map(item => {
+          const status = item["預約狀態"] || "待確認";
+          const isCancelled = status === "已取消";
+          const badgeClass = isCancelled
+            ? "bg-slate-200 text-slate-600"
+            : status === "已確認"
+              ? "bg-emerald-100 text-emerald-700"
+              : "bg-sun-light text-sun";
+
+          return `
+            <div class="p-4 rounded-2xl border border-sage/20 bg-cream/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-black text-sage-dark">${item["預約編號"] || ""}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${badgeClass}">${status}</span>
+                </div>
+                <p class="font-bold text-ink">${item["小朋友姓名"] || ""}｜${item["選擇課程方案"] || ""}</p>
+                <p class="text-xs text-ink/70">日期：${item["預約日期"] || ""} 時段：${item["預約時段"] || ""}</p>
+              </div>
+              ${isCancelled ? "" : `
+                <button type="button" data-id="${item["預約編號"]}" data-contact="${item["聯絡電話/LINE ID"]}"
+                  class="cancel-booking-btn px-4 py-2 rounded-full border border-red-200 bg-white text-red-600 text-xs font-bold hover:bg-red-50 transition shrink-0">
+                  取消預約
+                </button>
+              `}
+            </div>
+          `;
+        }).join("");
+
+        // 綁定取消預約按鈕
+        document.querySelectorAll(".cancel-booking-btn").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            if (!confirm(`確定要取消預約 ${btn.dataset.id} 嗎？`)) return;
+            btn.disabled = true;
+            btn.textContent = "處理中...";
+            try {
+              const cancelRes = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({
+                  action: "cancelBooking",
+                  bookingId: btn.dataset.id,
+                  contact: btn.dataset.contact
+                })
+              });
+              const cancelJson = await cancelRes.json();
+              if (!cancelJson.success) throw new Error(cancelJson.error || "取消失敗");
+              await queryBookings();
+            } catch (err) {
+              alert(err.message);
+              btn.disabled = false;
+              btn.textContent = "取消預約";
+            }
           });
         });
+      } catch (err) {
+        queryResults.innerHTML = `<p class="text-red-600">查詢失敗：${err.message}</p>`;
       }
+    }
 
-      function showFormError(msg) {
-        formError.textContent = msg;
-        formError.classList.remove('hidden');
-      }
-
-      function hideFormError() {
-        formError.classList.add('hidden');
-        formError.textContent = '';
-      }
-
-      bookingForm.addEventListener('submit', (e) => {
+    queryBtn.addEventListener("click", queryBookings);
+    queryInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
         e.preventDefault();
-        hideFormError();
+        queryBookings();
+      }
+    });
 
-        const teachingMode = bookingForm.querySelector('input[name="teachingMode"]:checked')?.value || '線上視訊互動';
-        const plan = planSelect.value;
-        const date = dateInput.value;
-        const timeSlot = selectedSlotInput.value.trim();
-        const parentName = document.getElementById('parent-name').value.trim();
-        const childInfo = document.getElementById('child-info').value.trim();
-        const contact = document.getElementById('contact-info').value.trim();
-        const notes = document.getElementById('notes').value.trim();
-
-        if (!date) {
-          showFormError('請選擇希望上課的日期。');
-          return;
-        }
-        if (!timeSlot) {
-          showFormError('請點選一個「可預約時段」按鈕後再送出。');
-          return;
-        }
-        if (!parentName || !childInfo || !contact) {
-          showFormError('請填寫家長姓名、孩子暱稱與年齡，以及聯絡方式。');
-          return;
-        }
-
-        const bookingId = 'SS' + String(Date.now()).slice(-6);
-        const newBooking = {
-          id: bookingId,
-          teachingMode,
-          plan,
-          date,
-          timeSlot,
-          parentName,
-          childInfo,
-          contact,
-          notes,
-          createdAt: new Date().toISOString()
-        };
-
-        const current = loadBookings();
-        current.unshift(newBooking);
-        saveBookings(current);
-        renderBookings();
-
-        // Display confirmation card
-        confirmationDetails.innerHTML = `
-          <div><span class="text-ink-soft">預約編號：</span><strong class="font-mono text-sage-dark">#${escapeHtml(newBooking.id)}</strong></div>
-          <div><span class="text-ink-soft">授課方式：</span><strong>${escapeHtml(newBooking.teachingMode)}</strong></div>
-          <div><span class="text-ink-soft">課程方案：</span><strong>${escapeHtml(newBooking.plan)}</strong></div>
-          <div><span class="text-ink-soft">預約時間：</span><strong>${escapeHtml(newBooking.date)}（${escapeHtml(newBooking.timeSlot)}）</strong></div>
-          <div><span class="text-ink-soft">家長與孩子：</span><strong>${escapeHtml(newBooking.parentName)} / ${escapeHtml(newBooking.childInfo)}</strong></div>
-          <div><span class="text-ink-soft">聯絡方式：</span><strong>${escapeHtml(newBooking.contact)}</strong></div>
-          ${newBooking.notes ? `<div class="sm:col-span-2"><span class="text-ink-soft">補充需求：</span><span>${escapeHtml(newBooking.notes)}</span></div>` : ''}
-        `;
-        confirmationCard.classList.remove('hidden');
-        confirmationCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-        // Reset text inputs but keep date/plan friendly
-        document.getElementById('parent-name').value = '';
-        document.getElementById('child-info').value = '';
-        document.getElementById('contact-info').value = '';
-        document.getElementById('notes').value = '';
-        selectedSlotInput.value = '';
-        selectedSlotLabel.textContent = '尚未選擇時段';
-        document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
-      });
-
-      closeConfirmBtn.addEventListener('click', () => {
-        confirmationCard.classList.add('hidden');
-      });
-
-      // 5. FAQ Accordion
-      document.querySelectorAll('.faq-toggle').forEach(toggle => {
-        toggle.addEventListener('click', () => {
-          const item = toggle.closest('.faq-item');
-          const isActive = item.classList.contains('active');
-          document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
-          if (!isActive) {
-            item.classList.add('active');
-          }
-        });
-      });
-
-      // Initial render
-      renderBookings();
-    })();
+    // 啟動頁面載入
+    loadInitData();
   </script>
 </body>
 </html>
