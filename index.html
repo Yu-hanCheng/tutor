@@ -164,7 +164,7 @@
     <div class="text-center max-w-2xl mx-auto mb-10">
       <p class="text-sun font-bold text-sm mb-1">COURSES</p>
       <h2 class="text-2xl sm:text-3xl font-black">課程方案</h2>
-      <p class="text-sm text-ink/65 mt-2">時長與費用直接讀取「課程方案」工作表，修改試算表後按重新同步即可更新</p>
+      <p class="text-sm text-ink/65 mt-2">時長與費用直接讀取「課程方案」工作表，點選方案後將自動帶出專屬可預約時段</p>
     </div>
     <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div class="col-span-full text-center py-8 text-ink/60 text-sm">正在從 Google 試算表載入課程方案...</div>
@@ -257,7 +257,7 @@
         <div>
           <label class="block text-sm font-bold mb-2">選擇上課時段 <span class="text-sun">*</span></label>
           <div id="slots-container" class="flex flex-wrap gap-2">
-            <span class="text-sm text-ink/60">正在載入開放時段...</span>
+            <span class="text-sm text-ink/60">請先選擇上方的「課程方案」</span>
           </div>
           <input type="hidden" id="timeSlot" required />
         </div>
@@ -319,12 +319,15 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbwxES7NRvfs4dYPmrv-4CX5u6Tcjo7zobWtRcxtr1ZYbleNn44phXzq_3ozYuBoi4lIyw/exec";
 
-    // 與「課程方案」工作表一致的備援資料（僅在網路/API 連線失敗時使用）
     const FALLBACK_COURSES = [
       { "方案編號": "CRS-001", "課程名稱": "體驗課-繪本故事屋", "適合年齡": "3-8歲", "時長(分鐘)": 50, "費用(TWD)": 500, "方案說明": "一對一繪本共讀體驗與英語互動遊戲，評估孩子目前的英語理解力與學習興趣。" },
       { "方案編號": "CRS-002", "課程名稱": "一對一沉浸式繪本啟蒙", "適合年齡": "3-6歲", "時長(分鐘)": 60, "費用(TWD)": 950, "方案說明": "精選英文經典繪本，透過肢體律動、圖像引導與情境對話建立自然語感。" },
       { "方案編號": "CRS-003", "課程名稱": "主題式繪本讀寫進階", "適合年齡": "6-10歲", "時長(分鐘)": 60, "費用(TWD)": 1100, "方案說明": "結合自然發音、故事結構解析與簡易句型書寫，培養獨立閱讀與表達力。" }
     ];
+
+    // 暫存從試算表抓回來的完整課程與開放時段
+    let allCourses = [];
+    let allSlots = [];
 
     const dbStatusDot = document.getElementById("db-status-dot");
     const dbSourceText = document.getElementById("db-source-text");
@@ -417,6 +420,7 @@
 
         const opt = document.createElement("option");
         opt.value = name;
+        opt.dataset.code = code;
         opt.textContent = `${name}（${duration} 分鐘 / NT$ ${priceText}）`;
         courseSelect.appendChild(opt);
       });
@@ -424,17 +428,40 @@
       document.querySelectorAll(".choose-course-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           courseSelect.value = btn.dataset.course;
+          // 同步觸發時段篩選
+          filterAndRenderSlotsByCourse();
           document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
         });
       });
     }
 
-    function renderSlots(slots) {
+    // 依目前選取的「課程方案」篩選對應的「課程方案ID」時段
+    function filterAndRenderSlotsByCourse() {
+      const selectedOption = courseSelect.options[courseSelect.selectedIndex];
+      const selectedCourseId = selectedOption ? String(selectedOption.dataset.code || "").trim() : "";
+
+      if (!courseSelect.value) {
+        slotsContainer.innerHTML = `<span class="text-sm text-ink/60">請先選擇上方的「課程方案」</span>`;
+        timeSlotInput.value = "";
+        return;
+      }
+
+      // 若試算表有「課程方案ID」欄位，則精準篩選相符的時段
+      const filteredSlots = allSlots.filter(s => {
+        const slotCourseId = String(pickField(s, ["課程方案ID", "courseId"], "")).trim();
+        if (!slotCourseId) return true; // 若某時段未指定方案ID，則預設全方案皆可預約
+        return slotCourseId === selectedCourseId;
+      });
+
+      renderSlots(filteredSlots, selectedCourseId);
+    }
+
+    function renderSlots(slots, courseIdLabel = "") {
       slotsContainer.innerHTML = "";
       timeSlotInput.value = "";
 
       if (!slots.length) {
-        slotsContainer.innerHTML = `<span class="text-sm text-ink/60">目前暫無開放時段</span>`;
+        slotsContainer.innerHTML = `<span class="text-sm text-sun font-medium">此課程方案${courseIdLabel ? `（${courseIdLabel}）` : ""}目前暫無開放時段</span>`;
         return;
       }
 
@@ -459,6 +486,9 @@
       });
     }
 
+    // 監聽課程下拉選單切換事件
+    courseSelect.addEventListener("change", filterAndRenderSlotsByCourse);
+
     async function loadInitData() {
       dbStatusDot.textContent = "同步中...";
       dbStatusDot.className = "px-3 py-1 rounded-full bg-sage-light text-sage-dark text-xs font-bold";
@@ -470,23 +500,25 @@
           throw new Error(json.error || "API 回傳格式錯誤");
         }
 
-        const courses = Array.isArray(json.data.courses) ? json.data.courses : [];
-        const slots = Array.isArray(json.data.slots) ? json.data.slots : [];
+        allCourses = Array.isArray(json.data.courses) ? json.data.courses : [];
+        allSlots = Array.isArray(json.data.slots) ? json.data.slots : [];
 
-        if (!courses.length) {
+        if (!allCourses.length) {
           throw new Error("「課程方案」工作表沒有上架中資料");
         }
 
-        renderCourses(courses);
-        renderSlots(slots);
+        renderCourses(allCourses);
+        filterAndRenderSlotsByCourse();
 
-        dbSourceText.textContent = `已讀取試算表「課程方案」${courses.length} 筆、開放時段 ${slots.length} 筆`;
+        dbSourceText.textContent = `已讀取試算表「課程方案」${allCourses.length} 筆、開放時段 ${allSlots.length} 筆`;
         dbStatusDot.textContent = "試算表已同步";
         dbStatusDot.className = "px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold";
       } catch (err) {
         console.warn("試算表同步失敗：", err);
-        renderCourses(FALLBACK_COURSES);
-        renderSlots([]);
+        allCourses = FALLBACK_COURSES;
+        allSlots = [];
+        renderCourses(allCourses);
+        filterAndRenderSlotsByCourse();
         dbSourceText.textContent = `同步失敗（${err.message}），暫顯示對照備援`;
         dbStatusDot.textContent = "未同步";
         dbStatusDot.className = "px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-bold";
@@ -536,8 +568,7 @@
         queryInput.value = payload.contact;
         bookingForm.reset();
         bookingDateInput.value = tomorrow.toISOString().split("T")[0];
-        document.querySelectorAll(".slot-btn").forEach(b => b.classList.remove("active"));
-        timeSlotInput.value = "";
+        filterAndRenderSlotsByCourse();
         bookingSuccess.scrollIntoView({ behavior: "smooth", block: "center" });
       } catch (err) {
         bookingError.textContent = err.message;
